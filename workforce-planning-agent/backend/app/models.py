@@ -1,0 +1,9 @@
+from sqlalchemy import Column,Integer,String,Float,DateTime,Text
+from .database import Base
+class Employee(Base):__tablename__='employees';id=Column(Integer,primary_key=True);first_name=Column(String);last_name=Column(String);department=Column(String);job_title=Column(String);compensation=Column(Float);engagement_score=Column(Float);performance_rating=Column(Float);manager=Column(String);status=Column(String,default='active')
+class Department(Base):__tablename__='departments';id=Column(Integer,primary_key=True);department_name=Column(String,unique=True);leader=Column(String);current_headcount=Column(Integer);approved_headcount=Column(Integer);target_headcount=Column(Integer);budget=Column(Float);current_compensation_spend=Column(Float);open_requisitions=Column(Integer)
+class Role(Base):__tablename__='roles';id=Column(Integer,primary_key=True);role_title=Column(String);department=Column(String);current_count=Column(Integer);target_count=Column(Integer);open_requisitions=Column(Integer);criticality=Column(String);average_compensation=Column(Float)
+class Skill(Base):__tablename__='skills';id=Column(Integer,primary_key=True);skill_name=Column(String);category=Column(String);strategic_importance=Column(Integer);current_employee_count=Column(Integer);target_employee_count=Column(Integer)
+class AttritionRisk(Base):__tablename__='attrition_risks';id=Column(Integer,primary_key=True);employee_id=Column(Integer);risk_score=Column(Float);risk_level=Column(String);risk_factors=Column(Text);recommended_action=Column(Text)
+class WorkforceScenario(Base):__tablename__='scenarios';id=Column(Integer,primary_key=True);scenario_name=Column(String);scenario_type=Column(String);assumptions=Column(Text);projected_headcount=Column(Integer);projected_budget=Column(Float)
+class AuditLog(Base):__tablename__='audit_logs';id=Column(Integer,primary_key=True);action=Column(String);details=Column(Text);created_at=Column(DateTime)

@@ -1,0 +1,2 @@
+import { Link } from "react-router-dom";const nav=["dashboard","employees","departments","roles","skills","attrition","hiringpriorities","budget","scenarios","advisor","reports","settings"];
+export default function Layout({children}:{children:any}){return <div className='flex min-h-screen bg-white text-slate-700'><aside className='w-64 border-r p-4'><h1 className='font-bold mb-3'>Workforce Planning</h1>{nav.map(n=><div key={n}><Link to={n==='dashboard'?'/':`/${n}`}>{n}</Link></div>)}</aside><main className='flex-1'>{children}</main></div>}
